@@ -5,6 +5,8 @@ import { Icon } from '../src/lib/icons.jsx';
 import { SITE, DEFAULT_CTA } from '../src/lib/constants.js';
 import { HOME_COPY } from '../src/data/content.js';
 
+import logo from '../assets/logo.png'
+
 const GoldDivider = ({ width = 80 }) => (
   <svg width={width} height="14" viewBox="0 0 80 14" aria-hidden="true">
     <g stroke="var(--gold)" strokeWidth="1" fill="none">
@@ -73,7 +75,7 @@ export const Navbar = ({ onOpenAdmin }) => {
       <div className="wrap nav-row">
         <Link to="/" className="brand" aria-label={SITE.name}>
           <span className="brand-mark">
-            <img src="/assets/logo.png" alt="Shikari Coaching Classes logo" />
+            <img src={logo} alt="Shikari Coaching Classes logo" />
           </span>
           <span className="brand-text">
             <strong>{SITE.shortName}</strong>
@@ -174,7 +176,7 @@ export const Hero = ({ headline = HOME_COPY.heroHeadline, supportingLine = HOME_
                 <Icon id="dna" className="photo-bg ic-2" />
                 <Icon id="flask" className="photo-bg ic-3" />
                 <div className="photo-center">
-                  <img src="/assets/logo.png" alt="Shikari Coaching Classes" />
+                  <img src={logo} alt="Shikari Coaching Classes" />
                 </div>
               </div>
               <div className="photo-tag">
@@ -390,7 +392,7 @@ export const AboutSnippet = () => (
     }}
   >
     <img
-      src="/assets/logo.png"
+      src={logo}
       alt="Shikari Coaching Classes"
       style={{
         width: '320px',
@@ -709,7 +711,7 @@ export const Footer = ({ onAdminLogin, onStudentLogin }) => (
     <div className="wrap footer-grid">
       <div className="footer-brand">
         <div className="footer-brand-row">
-          <span className="brand-mark"><img src="/assets/logo.png" alt="" /></span>
+          <span className="brand-mark"><img src={logo} alt="" /></span>
           <span>
             <strong style={{ fontFamily: 'var(--f-serif)', color: 'var(--ivory)', fontSize: 22 }}>
               {SITE.name}
@@ -882,7 +884,7 @@ export const LoginModal = ({ mode, onClose, onAdminEnter }) => {
 
   {/* Fixed logo in center */}
   <img
-    src="/assets/logo.png"
+    src={logo}
     alt=""
     style={{
       position: 'absolute',
