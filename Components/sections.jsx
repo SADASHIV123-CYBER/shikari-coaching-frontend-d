@@ -59,8 +59,93 @@ export const Announcements = ({ items = HOME_COPY.announcements }) => {
   );
 };
 
+// export const Navbar = ({ onOpenAdmin }) => {
+//   const [open, setOpen] = useState(false);
+//   const links = [
+//     { href: '/courses', label: 'अभ्यासक्रम' },
+//     { href: '/about', label: 'आमच्याबद्दल' },
+//     { href: '/faculty', label: 'मार्गदर्शक' },
+//     { href: '/stories', label: 'यशोगाथा' },
+//     { href: '/gallery', label: 'गॅलरी' },
+//     { href: '/contact', label: 'संपर्क' },
+//   ];
+
+//   return (
+//     <header className="sticky-nav">
+//       <div className="wrap nav-row">
+//         <Link to="/" className="brand" aria-label={SITE.name}>
+//           <span className="brand-mark">
+//             <img src={logo} alt="Shikari Coaching Classes logo" />
+//           </span>
+//           <span className="brand-text">
+//             <strong>{SITE.shortName}</strong>
+//             <em>Coaching Classes</em>
+//           </span>
+//         </Link>
+
+//         <nav className="nav-links" aria-label="Primary">
+//           {links.map((l) => (
+//             <a key={l.href} href={l.href}>{l.label}</a>
+//           ))}
+//         </nav>
+
+//         <div className="nav-cta">
+//           <a href="#login" className="nav-login" onClick={(e) => { e.preventDefault(); onOpenAdmin?.('login'); }}>
+//             <Icon id="lock" /> Login
+//           </a>
+//           <a href="/enquiry" className="btn btn-primary btn-sm">प्रवेश सुरू <Icon id="arrow" /></a>
+//         </div>
+
+//         <button className="nav-burger" aria-label="मेनू उघडा" onClick={() => setOpen(true)}>
+//           <Icon id="menu" />
+//         </button>
+//       </div>
+
+//       {open && (
+//         <div className="nav-sheet" role="dialog" aria-modal="true">
+//           <div className="nav-sheet-card">
+//             <div className="nav-sheet-head">
+//               <span className="brand-text"><strong>{SITE.shortName}</strong><em>Coaching Classes</em></span>
+//               <button className="nav-x" onClick={() => setOpen(false)} aria-label="बंद करा"><Icon id="close" /></button>
+//             </div>
+//             <div className="nav-sheet-links">
+//               {links.map((l) => (
+//                 <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+//                   {l.label}<Icon id="arrow" />
+//                 </a>
+//               ))}
+//             </div>
+//             <div className="nav-sheet-foot">
+//               <a href={wpLink()} className="btn btn-wp" target="_blank" rel="noreferrer">
+//                 <Icon id="wp" /> WhatsApp वर बोला
+//               </a>
+//               <a href={`tel:${DEFAULT_CTA.phone}`} className="btn btn-ghost">
+//                 <Icon id="phone" /> {DEFAULT_CTA.phone}
+//               </a>
+//               <div className="nav-sheet-login">
+//                 <a href="/student-login" onClick={() => setOpen(false)}><Icon id="user" /> विद्यार्थी लॉगिन</a>
+//                 <a href="/admin-login" onClick={(e) => { e.preventDefault(); setOpen(false); onOpenAdmin?.('admin'); }}>
+//                   <Icon id="lock" /> प्रशासन लॉगिन
+//                 </a>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       )}
+//     </header>
+//   );
+// };
+
+
+
+
+
+// import React, { useState } from 'react';
+// import { Link } from 'react-router-dom';
+
 export const Navbar = ({ onOpenAdmin }) => {
   const [open, setOpen] = useState(false);
+
   const links = [
     { href: '/courses', label: 'अभ्यासक्रम' },
     { href: '/about', label: 'आमच्याबद्दल' },
@@ -71,70 +156,320 @@ export const Navbar = ({ onOpenAdmin }) => {
   ];
 
   return (
-    <header className="sticky-nav">
-      <div className="wrap nav-row">
-        <Link to="/" className="brand" aria-label={SITE.name}>
-          <span className="brand-mark">
-            <img src={logo} alt="Shikari Coaching Classes logo" />
-          </span>
-          <span className="brand-text">
-            <strong>{SITE.shortName}</strong>
-            <em>Coaching Classes</em>
-          </span>
-        </Link>
+    <>
+      <header
+        className="sticky-nav"
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 999,
+          background: 'rgba(255,255,255,0.96)',
+          backdropFilter: 'blur(14px)',
+          borderBottom: '1px solid rgba(0,0,0,0.06)',
+        }}
+      >
+        <div
+          className="wrap nav-row"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            minHeight: '78px',
+            gap: '20px',
+          }}
+        >
+          {/* LOGO */}
+          <Link
+            to="/"
+            className="brand"
+            aria-label={SITE.name}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              textDecoration: 'none',
+            }}
+          >
+            <span
+              className="brand-mark"
+              style={{
+                width: '54px',
+                height: '54px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <img
+                src={logo}
+                alt="Shikari Coaching Classes logo"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                }}
+              />
+            </span>
 
-        <nav className="nav-links" aria-label="Primary">
-          {links.map((l) => (
-            <a key={l.href} href={l.href}>{l.label}</a>
-          ))}
-        </nav>
+            <span
+              className="brand-text"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                lineHeight: 1.1,
+              }}
+            >
+              <strong style={{ fontSize: '18px', color: '#7A1E1E' }}>
+                {SITE.shortName}
+              </strong>
 
-        <div className="nav-cta">
-          <a href="#login" className="nav-login" onClick={(e) => { e.preventDefault(); onOpenAdmin?.('login'); }}>
-            <Icon id="lock" /> Login
-          </a>
-          <a href="/enquiry" className="btn btn-primary btn-sm">प्रवेश सुरू <Icon id="arrow" /></a>
+              <em
+                style={{
+                  fontSize: '12px',
+                  color: '#666',
+                  fontStyle: 'normal',
+                }}
+              >
+                Coaching Classes
+              </em>
+            </span>
+          </Link>
+
+          {/* DESKTOP NAV */}
+          <nav
+            className="nav-links"
+            aria-label="Primary"
+            style={{
+              display: window.innerWidth > 900 ? 'flex' : 'none',
+              gap: '24px',
+              alignItems: 'center',
+            }}
+          >
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                to={l.href}
+                style={{
+                  textDecoration: 'none',
+                  color: '#222',
+                  fontWeight: '500',
+                }}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* RIGHT SIDE */}
+          <div
+            className="nav-cta"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+            }}
+          >
+            <Link
+              to="/enquiry"
+              className="btn btn-primary btn-sm"
+              style={{
+                display: window.innerWidth > 900 ? 'flex' : 'none',
+              }}
+            >
+              प्रवेश सुरू <Icon id="arrow" />
+            </Link>
+
+            {/* MOBILE MENU BUTTON */}
+            <button
+              className="nav-burger"
+              aria-label="मेनू उघडा"
+              onClick={() => setOpen(true)}
+              style={{
+                width: '48px',
+                height: '48px',
+                borderRadius: '14px',
+                border: 'none',
+                background: '#7A1E1E',
+                color: '#fff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                flexShrink: 0,
+              }}
+            >
+              <Icon id="menu" />
+            </button>
+          </div>
         </div>
+      </header>
 
-        <button className="nav-burger" aria-label="मेनू उघडा" onClick={() => setOpen(true)}>
-          <Icon id="menu" />
-        </button>
-      </div>
-
+      {/* MOBILE MENU */}
       {open && (
-        <div className="nav-sheet" role="dialog" aria-modal="true">
-          <div className="nav-sheet-card">
-            <div className="nav-sheet-head">
-              <span className="brand-text"><strong>{SITE.shortName}</strong><em>Coaching Classes</em></span>
-              <button className="nav-x" onClick={() => setOpen(false)} aria-label="बंद करा"><Icon id="close" /></button>
+        <div
+          className="nav-sheet"
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.45)',
+            backdropFilter: 'blur(5px)',
+            zIndex: 9999,
+            display: 'flex',
+            justifyContent: 'flex-end',
+          }}
+        >
+          <div
+            className="nav-sheet-card"
+            style={{
+              width: '85%',
+              maxWidth: '360px',
+              height: '100%',
+              background: '#fff',
+              padding: '24px',
+              display: 'flex',
+              flexDirection: 'column',
+              boxShadow: '-10px 0 30px rgba(0,0,0,0.1)',
+            }}
+          >
+            {/* TOP */}
+            <div
+              className="nav-sheet-head"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginBottom: '30px',
+              }}
+            >
+              <span className="brand-text">
+                <strong
+                  style={{
+                    display: 'block',
+                    color: '#7A1E1E',
+                    fontSize: '20px',
+                  }}
+                >
+                  {SITE.shortName}
+                </strong>
+
+                <em
+                  style={{
+                    color: '#777',
+                    fontStyle: 'normal',
+                    fontSize: '13px',
+                  }}
+                >
+                  Coaching Classes
+                </em>
+              </span>
+
+              <button
+                className="nav-x"
+                onClick={() => setOpen(false)}
+                aria-label="बंद करा"
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '12px',
+                  border: 'none',
+                  background: '#f3f3f3',
+                  cursor: 'pointer',
+                }}
+              >
+                <Icon id="close" />
+              </button>
             </div>
-            <div className="nav-sheet-links">
+
+            {/* LINKS */}
+            <div
+              className="nav-sheet-links"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '12px',
+              }}
+            >
               {links.map((l) => (
-                <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
-                  {l.label}<Icon id="arrow" />
-                </a>
+                <Link
+                  key={l.href}
+                  to={l.href}
+                  onClick={() => setOpen(false)}
+                  style={{
+                    padding: '14px 16px',
+                    borderRadius: '14px',
+                    background: '#fafafa',
+                    textDecoration: 'none',
+                    color: '#222',
+                    fontWeight: '600',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
+                >
+                  {l.label}
+                  <Icon id="arrow" />
+                </Link>
               ))}
             </div>
-            <div className="nav-sheet-foot">
-              <a href={wpLink()} className="btn btn-wp" target="_blank" rel="noreferrer">
+
+            {/* FOOTER */}
+            <div
+              className="nav-sheet-foot"
+              style={{
+                marginTop: 'auto',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '12px',
+              }}
+            >
+              <a
+                href={wpLink()}
+                className="btn btn-wp"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <Icon id="wp" /> WhatsApp वर बोला
               </a>
-              <a href={`tel:${DEFAULT_CTA.phone}`} className="btn btn-ghost">
+
+              <a
+                href={`tel:${DEFAULT_CTA.phone}`}
+                className="btn btn-ghost"
+              >
                 <Icon id="phone" /> {DEFAULT_CTA.phone}
               </a>
-              <div className="nav-sheet-login">
-                <a href="/student-login" onClick={() => setOpen(false)}><Icon id="user" /> विद्यार्थी लॉगिन</a>
-                <a href="/admin-login" onClick={(e) => { e.preventDefault(); setOpen(false); onOpenAdmin?.('admin'); }}>
-                  <Icon id="lock" /> प्रशासन लॉगिन
-                </a>
-              </div>
+
+              <Link
+                to="/student-login"
+                onClick={() => setOpen(false)}
+                className="btn btn-primary"
+              >
+                <Icon id="user" /> विद्यार्थी लॉगिन
+              </Link>
+
+              <button
+                onClick={() => {
+                  setOpen(false);
+                  onOpenAdmin?.('admin');
+                }}
+                className="btn btn-ghost"
+              >
+                <Icon id="lock" /> प्रशासन लॉगिन
+              </button>
             </div>
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 };
+
+
+
+
+
+
 
 export const Hero = ({ headline = HOME_COPY.heroHeadline, supportingLine = HOME_COPY.heroSupporting }) => (
   <section id="top" className="hero">
